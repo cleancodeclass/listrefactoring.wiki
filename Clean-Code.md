@@ -95,4 +95,99 @@ int fileAgeInDays;
 * 잘못된 정보를 피해서  Naming 하라.
   - Naming 시에 잘못된 의미를 담은 단어를 사용해서는 안된다.
   - 서로 흡사한 이름이를 사용하지 않도록 주의한다.
+<pre><code>
+//나쁜 예
+//계정 그룹을 표현하고자 했지만 List의 의미가 잘못 전달될 수 있다.
+ accountList
+//흡사한 이름은 혼동을 줄수 있다.
+ XYZControllerForEfficientHandllingOfStrings , XYZControllerForEfficientStorageOfStrings (구분이 쉽지 않다)
+
+//좋은 예
+//계정 그룹을 표현한다면 
+ accountGroup, bunchOfAccouns, 혹은 단순히 accounts 라고 명명한다.
+</code></pre>
+2. Method
+* 함수는 한가지 역할만을 수행해야 한다.
+  - 함수는 한 가지를 해야 한다. 그 한 가지를 잘 해야 한다. 그 한 가지만을 해야 한다.
+  - 이 부분에서 문제가 된다면, 그것은 그 '한 가지'가 무엇인지 알기가 어렵다는 점이다.
+  - 이에 대해 간단한 팁을 주자면, 지정된 함수 이름 아래서 추상화 수준이 하나인 단계만 수행한다면 그 함수는 한가지 작업만 한다고 볼 수 있다.
+  - 어쨋거나 우리가 함수를 만드는 이유는 큰 개념을 다음 추상화 수준에서 여러 단계로 나눠 수행하기 위해서가 아니던가.
+  - 따라서 함수가 '한 가지'만 하는지 판단하려면 해당 함수 내에서 의미 있는 이름으로 다른 함수를 추출할 수 있다면 그 함수는 여러 작업을 하는 셈이다.
+* Switch보다 다형성(polymorphism) 사용
+  - switch 문은 작게 만들기 어렵다. 또한 '한 가지' 작업만 하는 switch 문도 만들기 어렵다. 본질적으로 switch 문은 N가지를 처리한다.
+<pre><code>
+public Money calculatePay(Employee e) throws InvalidEmployeeType {
+    switch (e.type) {
+        case COMMISSIONED:
+            return calculateCommissionedPay(e);
+        case HOURLY:
+            return calculateHourlyPay(e);
+        case SALARIED:
+            return calculateSalariedPay(e);
+        default:
+            throw new InvalidEmployeeType(e.type);
+    }
+}
+</code></pre>
+위 함수에는 몇 가지 문제가 있다. 첫째, 함수가 길다. 새 직원 유형을 추가하면 더 길어진다. 둘째, '한 가지' 작업만 수행하지 않는다.
+세째, SRP(Single Responsibliity Principle)를 위반한다. 코드를 변경할 이유가 여럿이기 때문이다. 네째, OCP(Open Closed Principle)를 위반한다.
+새 직원 유형을 추가할 때마다 코드를 변경하기 때문이다. 하지만 아마 가장 심각한 문제라면 위 함수와 구조가 동일한 함수가 무한정 존재한다는 사실이다.
+
+이 문제를 해결한 코드가 아래 코드 이다. 아래 코드는 switch 문을 추상 팩토리에 꽁꽁 숨긴다. 아무에게도 보여주지 않는다.
+
+팩토리는 switch 문을 사용해 적절한 Employee 파생 클래스의 인스턴스를 생성한다.; calculatePay, isPayday, deliverPay 등과 같은 함수는 Employee 인터페이스를 거쳐 호출된다.
+
+그러면 다형성으로 인해 실제 파생 클래스의 함수가 실행된다.
+
+<pre><code>
+
+public abstract class Employee {
+
+    public abstract boolean isPayday();
+
+    public abstract Money calculatePay();
+
+    public abstract void deliverPay(Money pay);
+
+}
+
+  
+
+public interface EmployeeFactory {
+
+    public Employee makeEmployee(EmployeeRecord r) throws InvalidEmployeeType;
+
+}
+
+  
+
+public class EmployeeFactoryImpl implements EmployeeFactory {
+
+    public Employee makeEmployee(EmployeeRecord r) throws InvalidEmployeeType {
+
+        switch (r.type) {
+
+            case COMMISSIONED:
+
+                return new CommissionedEmployee(r);
+
+            case HOURLY;
+
+                return new HourlyEmployee(r);
+
+            case SALARIED:
+
+                return new SalariedEmployee(r);
+
+            default:
+
+                throw new ImvalidEmployeeType(r.type);
+
+        }
+
+    }
+
+}
+</code></pre>
+
 
