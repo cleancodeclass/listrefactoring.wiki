@@ -32,7 +32,6 @@ https://www.planetgeek.ch/wp-content/uploads/2014/11/Clean-Code-V2.4.pdf
 `public static int binarySearch(int[] a, int key) {
     int low = 0;
     int high = a.length - 1;
-
     while (low <= high) {
         int mid = (low + high) / 2;
         int midVal = a[mid];
