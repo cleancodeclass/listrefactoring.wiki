@@ -140,54 +140,100 @@ public Money calculatePay(Employee e) throws InvalidEmployeeType {
 그러면 다형성으로 인해 실제 파생 클래스의 함수가 실행된다.
 
 <pre><code>
-
 public abstract class Employee {
-
     public abstract boolean isPayday();
-
     public abstract Money calculatePay();
-
     public abstract void deliverPay(Money pay);
-
 }
-
-  
 
 public interface EmployeeFactory {
-
     public Employee makeEmployee(EmployeeRecord r) throws InvalidEmployeeType;
-
 }
-
-  
 
 public class EmployeeFactoryImpl implements EmployeeFactory {
-
     public Employee makeEmployee(EmployeeRecord r) throws InvalidEmployeeType {
-
         switch (r.type) {
-
             case COMMISSIONED:
-
                 return new CommissionedEmployee(r);
-
             case HOURLY;
-
                 return new HourlyEmployee(r);
-
             case SALARIED:
-
                 return new SalariedEmployee(r);
-
             default:
-
                 throw new ImvalidEmployeeType(r.type);
-
         }
-
     }
-
 }
 </code></pre>
+* 함수 인수 최소화
+  - 가급적이면 4개 이상의 인자를 피하도록 한다.
+
+3. Comment
+* 주석으로 나쁜 코드를 보완하지 말고, 코드로 의도를 표현하라.
+* 나쁜 주석
+  - 특별한 이유 없이 의무감으로 다는 주석
+  - 코드의 내용을 그대로 반복하는 중복적인 주석 (javadoc 포함)
+  - 주석으로 처리된 코드: 대부분이 주석으로 제거된 코드는 다시 사용되지 않는다.
+* 좋은 주석
+  - 법적인 주석 (저작권, 사용권 등)
+  - 구체적인 정보와 의도를 설명하는 주석
+  - 결과를 경고하는 주석 (eg: “여유 시간이 충분하지 않다면 실행하지 마십시오.”)
+  - TODO, 공개 API에 대한 Javadocs 등
+
+4. Style
+* 적절한 행 길이를 유지하라.(빈 행을 추가하도록 한다.)
+<pre><code>
+package fitnesse.wikitext.widgets;
+
+import java.util.regex.*;
+
+public class BoldWidget extends ParentWidget {
+    public static final String REGEXP = "'''.+?'''";
+    private static final Pattern pattern = Pattern.compile("'''(.+?)'''", 
+        Pattern.MULTILINE + Pattern.DOTALL
+    );
+
+    public BoldWidget(ParentWidget parent, String text) throws Exception { 
+        super(parent);
+        Matcher match = pattern.matcher(text);
+        match.find();
+        addChildWidgets(match.group(1)); 
+    }
+
+    public String render() throws Exception { 
+        StringBuffer html = new StringBuffer("<b>"); 
+        html.append(childHtml()).append("</b>"); 
+        return html.toString();
+    } 
+}
+</code></pre>
+
+* 관련항목간의 거리를 최소화한다.
+  - 변수는 사용하는 위치에 최대한 가까이 선언한다.
+  - 종속 관계의 함수는 세로로 가까이 배치한다.
+* 들여 쓰기 잘하기
+
+5. Data Structures
+* 자료는 추상화를 통해 내부 구현 정보를 노출하지 말아야 한다.
+<pre><code>
+public class Point {
+    public double x;
+    public double y;
+} 
+</code></pre>
+<pre><code>
+public interface Point {
+    double getX();
+    double getY();
+    void setCartesian(double x, double y));
+    double getR();
+    double getTheta();
+    void setPolar(double r, double theta);
+}
+</code></pre>
+
+
+
+
 
 
