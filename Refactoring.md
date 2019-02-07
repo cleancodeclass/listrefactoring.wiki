@@ -34,6 +34,15 @@
   - 코드 스멜인지 아닌지의 여부를 결정하는 일은 주관적인 것
   - 언어와 개발자, 개발 방법에 따라 다양함
   - 코드 스멜을 확인하기 위한 다양한 도구들이 있음 (PMD, FindBugs 등)
+![1 duplicatedcode](https://user-images.githubusercontent.com/8435910/52395663-5fd8b280-2af2-11e9-948b-2b43fc322fb4.GIF)
+![2 longmethod](https://user-images.githubusercontent.com/8435910/52395666-61a27600-2af2-11e9-9a23-e0ffb27a7e57.GIF)
+![3 longparameterlist](https://user-images.githubusercontent.com/8435910/52395670-6404d000-2af2-11e9-9caf-632794041b72.GIF)
+![4 divergentchange](https://user-images.githubusercontent.com/8435910/52395675-65ce9380-2af2-11e9-9353-1053c079375d.GIF)
+![5 shotgunsurgery](https://user-images.githubusercontent.com/8435910/52395679-6830ed80-2af2-11e9-9155-9f67a4789635.GIF)
+![6 featureenvy](https://user-images.githubusercontent.com/8435910/52395686-69fab100-2af2-11e9-8c72-4aaea9cc878d.GIF)
+![7 switchstatement](https://user-images.githubusercontent.com/8435910/52395689-6bc47480-2af2-11e9-9399-9f38cda7e8b4.GIF)
+![8 comment](https://user-images.githubusercontent.com/8435910/52395695-6e26ce80-2af2-11e9-93cc-ecf2e94e1a7f.GIF)
+
 
 
 
