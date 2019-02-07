@@ -48,3 +48,28 @@ public static int binarySearch(int[] a, int key) {
 }
 </code></pre>
 
+### 개선된 코드입니다.
+<pre><code>
+    public static int binarySearch(int[] a, int key) {
+        return binarySearch0(a, 0, a.length, key);
+    }
+    private static int binarySearch0(int[] a, int fromIndex, int toIndex,
+                                     int key) {
+        int low = fromIndex;
+        int high = toIndex - 1;
+
+        while (low <= high) {
+_**            int mid = (low + high) >>> 1;( 또는 int mid = low + ((high - low) / 2);)**_
+            int midVal = a[mid];
+
+            if (midVal < key)
+                low = mid + 1;
+            else if (midVal > key)
+                high = mid - 1;
+            else
+                return mid; // key found
+        }
+        return -(low + 1);  // key not found.
+    }
+</code></pre>
+
