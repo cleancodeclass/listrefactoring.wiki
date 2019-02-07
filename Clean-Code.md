@@ -29,7 +29,8 @@ https://www.planetgeek.ch/wp-content/uploads/2014/11/Clean-Code-V2.4.pdf
 
 ## 쉬어가는 퀴즈 타임!
 ### java.util.Arrays.binarySearch() 메소드입니다. 이 코드는 언제나 잘 동작할까요?
-`public static int binarySearch(int[] a, int key) {
+<pre><code>
+public static int binarySearch(int[] a, int key) {
     int low = 0;
     int high = a.length - 1;
     while (low <= high) {
@@ -45,4 +46,5 @@ https://www.planetgeek.ch/wp-content/uploads/2014/11/Clean-Code-V2.4.pdf
     }
     return -(low + 1); // key not found.
 }
-`
+</code></pre>
+
