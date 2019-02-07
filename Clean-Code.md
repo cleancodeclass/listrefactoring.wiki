@@ -73,3 +73,26 @@ _**            int mid = (low + high) >>> 1;( 또는 int mid = low + ((high - lo
     }
 </code></pre>
 
+Binary Search 알고리즘은 1946년 만들어졌는데(published), 해당 버그는 20년이 지난 1962년에 발견됨.
+심지어, JDK bug 수정도 2006년에서야 적용되었고, 아직도 많은 언어들이 해당 버그를 갖고 있음
+
+## Clean Code의 주요 영역
+1. Naming
+* 의도를 분명히 밝혀 Naming 하라
+  변수나 함수의 클래스의 존재의 이유와 사용방법등을 알기 쉽게 작성해야 한다
+  코드가 하는 일을 짐작하기 쉽게 작성해야 한다
+<pre><code>
+//나쁜 예
+int d; // 경과 시간
+// d는 아무런 의미가 드러나지도 않으며 경과시간이나 날짜 수라는 느낌도 들지 않는다.
+
+//좋은 예
+int elapsedTimeInDays;
+int daysSinceCreation;
+int fileAgeInDays;
+// 해당 변수가 어떠한 역할을 하는지 알기 쉽다.
+</code></pre>
+* 잘못된 정보를 피해서  Naming 하라.
+** Naming 시에 잘못된 의미를 담은 단어를 사용해서는 안된다.
+** 서로 흡사한 이름이를 사용하지 않도록 주의한다.
+
