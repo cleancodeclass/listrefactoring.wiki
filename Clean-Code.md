@@ -26,3 +26,24 @@ and Design with Applications
 ## Clean Code의 주요 원칙
 https://www.planetgeek.ch/wp-content/uploads/2014/11/Clean-Code-V2.4.pdf
 
+
+## 쉬어가는 퀴즈 타임!
+### java.util.Arrays.binarySearch() 메소드입니다. 이 코드는 언제나 잘 동작할까요?
+`public static int binarySearch(int[] a, int key) {
+    int low = 0;
+    int high = a.length - 1;
+
+    while (low <= high) {
+        int mid = (low + high) / 2;
+        int midVal = a[mid];
+
+        if (midVal < key)
+            low = mid + 1;
+        else if (midVal > key)
+            high = mid - 1;
+        else
+            return mid; // key found
+    }
+    return -(low + 1); // key not found.
+}
+`
