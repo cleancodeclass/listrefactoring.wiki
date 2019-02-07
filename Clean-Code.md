@@ -241,6 +241,8 @@ public interface Point {
 * Null을 반환하거나 파라미터로 넘기는 것은 지양하라.(빈 객체 등을 전달)
 * Unchecked Exception을 사용하라.
   - Checked Exception은 불필요한 예외 처리를 갖게 되기 때문에 되도록 지양하라.
+![exception](https://user-images.githubusercontent.com/8435910/52393725-be019780-2aea-11e9-88e1-a332b895645e.GIF)
+![exception type](https://user-images.githubusercontent.com/8435910/52393729-c22db500-2aea-11e9-9264-92d3b9b64d0b.GIF)
 
 8. Unit Tests
 * 테스트코드 작성 및 , 지속적인 유지를 통해 코드에 대한 유연성, 유지보수성 및  재사용성을 확보한다.
