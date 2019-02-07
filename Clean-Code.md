@@ -9,15 +9,18 @@
 
 Bjarne Stroustrup, inventor of C++:
 
-> Clean code is simple and direct. 
+> _**Clean code is simple and direct.**_ 
 > Clean code reads like well-written prose. 
-> Clean code never obscures the designers’ intent 
+> _**Clean code never obscures the designers’ intent **_
 > but rather is full of crisp abstractions and straightforward lines of control.
 
 Grady Booch, 
 author of Object-Oriented Analysis 
 and Design with Applications
 
-
+>모든 팀원이 이해(understandability)하기 쉽도록 작성된 코드
+>* 의존성이 적어 단순하고, 테스트코드로 검증된 코드
+>
+>
 
 
