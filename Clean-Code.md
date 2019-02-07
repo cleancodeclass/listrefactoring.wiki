@@ -242,6 +242,8 @@ public interface Point {
 * Unchecked Exception을 사용하라.
   - Checked Exception은 불필요한 예외 처리를 갖게 되기 때문에 되도록 지양하라.
 ![exception](https://user-images.githubusercontent.com/8435910/52393725-be019780-2aea-11e9-88e1-a332b895645e.GIF)
+  - Error는 시스템에 비정상적인 상황이 생겼을 때 발생한다. 이는 시스템 레벨에서 발생하기 때문에 심각한 수준의 오류이다. 따라서 개발자가 미리 예측하여 처리할 수 없기 때문에, 애플리케이션에서 오류에 대한 처리를 신경 쓰지 않아도 된다.
+  - 예외(Exception)는 개발자가 구현한 로직에서 발생한다. 즉, 예외는 발생할 상황을 미리 예측하여 처리할 수 있다. 즉, 예외는 개발자가 처리할 수 있기 때문에 예외를 구분하고 그에 따른 처리 방법을 명확히 알고 적용하는 것이 중요하다.
 ![exception type](https://user-images.githubusercontent.com/8435910/52393729-c22db500-2aea-11e9-9264-92d3b9b64d0b.GIF)
 
 8. Unit Tests
