@@ -11,7 +11,7 @@ Bjarne Stroustrup, inventor of C++:
 
 > _**Clean code is simple and direct.**_ 
 > Clean code reads like well-written prose. 
-> _**Clean code never obscures the designers’ intent **_
+> _**Clean code never obscures the designers intent **_
 > but rather is full of crisp abstractions and straightforward lines of control.
 
 Grady Booch, 
@@ -26,6 +26,9 @@ and Design with Applications
 ## Clean Code의 주요 원칙
 https://www.planetgeek.ch/wp-content/uploads/2014/11/Clean-Code-V2.4.pdf
 
+## Clean Code 참고 자료
+* Write BETTER Code! 7 Tips to Improve Your Programming Skills : https://youtu.be/vfqvzgkYYF0?list=PLWEGSwIIXaWDPEjAjBaaCph9tJRddgUpW
+* Coding is not difficult | Mark Zukerberg : https://youtu.be/F9GujgK0y2M?list=PLWEGSwIIXaWDPEjAjBaaCph9tJRddgUpW
 
 ## 쉬어가는 퀴즈 타임!
 ### java.util.Arrays.binarySearch() 메소드입니다. 이 코드는 언제나 잘 동작할까요?
