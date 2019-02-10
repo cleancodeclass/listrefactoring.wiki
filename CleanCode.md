@@ -26,7 +26,10 @@ and Design with Applications
 ## Clean Code의 주요 원칙
 https://www.planetgeek.ch/wp-content/uploads/2014/11/Clean-Code-V2.4.pdf
 
-## Clean Code 참고 자료
+## Clean Code
+https://www.investigatii.md/uploads/resurse/Clean_Code.pdf
+
+## Clean Code 참고 동영상
 * Write BETTER Code! 7 Tips to Improve Your Programming Skills : https://youtu.be/vfqvzgkYYF0?list=PLWEGSwIIXaWDPEjAjBaaCph9tJRddgUpW
 * Coding is not difficult | Mark Zukerberg : https://youtu.be/F9GujgK0y2M?list=PLWEGSwIIXaWDPEjAjBaaCph9tJRddgUpW
 
