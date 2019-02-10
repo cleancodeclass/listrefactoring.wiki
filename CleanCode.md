@@ -65,7 +65,7 @@ public static int binarySearch(int[] a, int key) {
         int high = toIndex - 1;
 
         while (low <= high) {
-_**            int mid = (low + high) >>> 1;( 또는 int mid = low + ((high - low) / 2);)**_
+            int mid = (low + high) >>> 1;( 또는 int mid = low + ((high - low) / 2);)
             int midVal = a[mid];
 
             if (midVal < key)
@@ -81,6 +81,8 @@ _**            int mid = (low + high) >>> 1;( 또는 int mid = low + ((high - lo
 
 Binary Search 알고리즘은 1946년 만들어졌는데(published), 해당 버그는 20년이 지난 1962년에 발견됨.
 심지어, JDK bug 수정도 2006년에서야 적용되었고, 아직도 많은 언어들이 해당 버그를 갖고 있음
+
+https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%A7%84_%EA%B2%80%EC%83%89_%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98
 
 ## Clean Code의 주요 영역
 1. Naming
