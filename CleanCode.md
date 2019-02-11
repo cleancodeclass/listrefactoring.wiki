@@ -26,12 +26,15 @@ and Design with Applications
 ## Clean Code의 주요 원칙
 https://www.planetgeek.ch/wp-content/uploads/2014/11/Clean-Code-V2.4.pdf
 
-## Clean Code
+## Clean Code 이론 내용
 https://www.investigatii.md/uploads/resurse/Clean_Code.pdf
 
 ## Clean Code 참고 동영상
 * Write BETTER Code! 7 Tips to Improve Your Programming Skills : https://youtu.be/vfqvzgkYYF0?list=PLWEGSwIIXaWDPEjAjBaaCph9tJRddgUpW
 * Coding is not difficult | Mark Zukerberg : https://youtu.be/F9GujgK0y2M?list=PLWEGSwIIXaWDPEjAjBaaCph9tJRddgUpW
+
+## Clean Architecture
+https://www.planetgeek.ch/wp-content/uploads/2016/03/Clean-Architecture-V1.0.pdf
 
 ## 쉬어가는 퀴즈 타임!
 ### java.util.Arrays.binarySearch() 메소드입니다. 이 코드는 언제나 잘 동작할까요?
